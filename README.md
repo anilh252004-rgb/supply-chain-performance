@@ -52,7 +52,7 @@ This project was built with substantial help from AI tools (Claude and Google An
 
 - **What I did:** I chose the dataset, set the task (a Power BI dashboard and a written report in English), and directed the work.
 - **What AI tools did:** They checked and analyzed the data, wrote the Power Query steps, data model and DAX measures, built the dashboard pages, and drafted the report and the site.
-- **Related project:** My earlier [Q1/2027 campaign plan](https://anilh252004-rgb.github.io/procurement-supply-chain-analysis/) uses the same [public Kaggle dataset](https://www.kaggle.com/datasets/harshsingh2209/supply-chain-analysis). It selected Supplier 4 for five products, subject to sample approval. The inspection results here are a reason to keep that condition strict.
+- **Data source:** A [public Kaggle dataset](https://www.kaggle.com/datasets/harshsingh2209/supply-chain-analysis) by Harsh Singh (CC0: Public Domain).
 
 ## Limitations
 
