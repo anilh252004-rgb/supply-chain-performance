@@ -46,6 +46,14 @@ Interactive filtering and drill-down require **Power BI Desktop** (free, Windows
 1. **Open the `.pbix` file (fastest):** Download [Supply_Chain_Performance.pbix](https://github.com/anilh252004-rgb/supply-chain-performance/raw/main/Supply_Chain_Performance.pbix) and open it directly in Power BI Desktop.
 2. **Or open the `.pbip` project:** Clone this repository and open [Supply_Chain_Performance.pbip](Supply_Chain_Performance.pbip) in Power BI Desktop. The `DataFile` Power Query parameter stores an absolute file path, so update it to your local path to `data/supply_chain_data.csv` via **Home > Transform data > Edit parameters**, then apply and refresh.
 
+## My role and AI use
+
+This project was built with substantial help from AI tools (Claude and Google Antigravity).
+
+- **What I did:** I chose the dataset, set the task (a Power BI dashboard and a written report in English), and directed the work.
+- **What AI tools did:** They checked and analyzed the data, wrote the Power Query steps, data model and DAX measures, built the dashboard pages, and drafted the report and the site.
+- **Related project:** My earlier [Q1/2027 campaign plan](https://anilh252004-rgb.github.io/procurement-supply-chain-analysis/) uses the same [public Kaggle dataset](https://www.kaggle.com/datasets/harshsingh2209/supply-chain-analysis). It selected Supplier 4 for five products, subject to sample approval. The inspection results here are a reason to keep that condition strict.
+
 ## Limitations
 
 - **No dates:** The dataset has no order, promised, or delivery dates, so OTIF and time trends cannot be calculated.
