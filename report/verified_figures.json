@@ -1,0 +1,578 @@
+{
+  "dataset": {
+    "source_file": "data/supply_chain_data.csv",
+    "row_count": 100,
+    "column_count": 24,
+    "missing_values": 0,
+    "duplicate_skus": 0,
+    "revenue_not_equal_price_x_units_gt_5pct_count": 97
+  },
+  "overview": {
+    "total_revenue": 577604.82,
+    "total_revenue_rounded": 577605,
+    "total_units_sold": 46099,
+    "total_transport_cost": 52924.58,
+    "total_transport_cost_rounded": 52925,
+    "transport_cost_pct_revenue": 9.2,
+    "avg_supplier_lead_time_days": 17.1,
+    "avg_defect_rate_pct": 2.28,
+    "avg_shipping_time_days": 5.8,
+    "inspection_pass": 23,
+    "inspection_fail": 36,
+    "inspection_pending": 41,
+    "inspection_completed": 59,
+    "overall_fail_rate_pct": 61.0
+  },
+  "suppliers": [
+    {
+      "supplier": "Supplier 1",
+      "sku_count": 27,
+      "pass_count": 13,
+      "fail_count": 6,
+      "pending_count": 8,
+      "inspected_count": 19,
+      "fail_rate_pct": 31.6,
+      "fail_rate_exact_pct": 31.57894736842105,
+      "revenue": 157529.0,
+      "revenue_rounded": 157529,
+      "revenue_share_pct": 27.3,
+      "avg_defect_rate_pct": 1.8,
+      "avg_supplier_lead_time_days": 14.8,
+      "low_stock_skus": 9
+    },
+    {
+      "supplier": "Supplier 2",
+      "sku_count": 22,
+      "pass_count": 5,
+      "fail_count": 8,
+      "pending_count": 9,
+      "inspected_count": 13,
+      "fail_rate_pct": 61.5,
+      "fail_rate_exact_pct": 61.53846153846154,
+      "revenue": 125467.42,
+      "revenue_rounded": 125467,
+      "revenue_share_pct": 21.7,
+      "avg_defect_rate_pct": 2.36,
+      "avg_supplier_lead_time_days": 18.5,
+      "low_stock_skus": 7
+    },
+    {
+      "supplier": "Supplier 3",
+      "sku_count": 15,
+      "pass_count": 2,
+      "fail_count": 3,
+      "pending_count": 10,
+      "inspected_count": 5,
+      "fail_rate_pct": 60.0,
+      "fail_rate_exact_pct": 60.0,
+      "revenue": 97795.98,
+      "revenue_rounded": 97796,
+      "revenue_share_pct": 16.9,
+      "avg_defect_rate_pct": 2.47,
+      "avg_supplier_lead_time_days": 20.1,
+      "low_stock_skus": 4
+    },
+    {
+      "supplier": "Supplier 4",
+      "sku_count": 18,
+      "pass_count": 0,
+      "fail_count": 12,
+      "pending_count": 6,
+      "inspected_count": 12,
+      "fail_rate_pct": 100.0,
+      "fail_rate_exact_pct": 100.0,
+      "revenue": 86468.96,
+      "revenue_rounded": 86469,
+      "revenue_share_pct": 15.0,
+      "avg_defect_rate_pct": 2.34,
+      "avg_supplier_lead_time_days": 15.2,
+      "low_stock_skus": 3
+    },
+    {
+      "supplier": "Supplier 5",
+      "sku_count": 18,
+      "pass_count": 3,
+      "fail_count": 7,
+      "pending_count": 8,
+      "inspected_count": 10,
+      "fail_rate_pct": 70.0,
+      "fail_rate_exact_pct": 70.0,
+      "revenue": 110343.46,
+      "revenue_rounded": 110343,
+      "revenue_share_pct": 19.1,
+      "avg_defect_rate_pct": 2.67,
+      "avg_supplier_lead_time_days": 18.1,
+      "low_stock_skus": 4
+    }
+  ],
+  "lead_time_and_defects": {
+    "bands": [
+      {
+        "band": "1-10 days",
+        "sku_count": 29,
+        "avg_defect_rate_pct": 1.57,
+        "avg_defect_rate_exact_pct": 1.5716124065815733
+      },
+      {
+        "band": "11-20 days",
+        "sku_count": 28,
+        "avg_defect_rate_pct": 2.42,
+        "avg_defect_rate_exact_pct": 2.4156751530391145
+      },
+      {
+        "band": "21-30 days",
+        "sku_count": 43,
+        "avg_defect_rate_pct": 2.66,
+        "avg_defect_rate_exact_pct": 2.6627938418139574
+      }
+    ],
+    "pearson_r": 0.3,
+    "pearson_r_exact": 0.2971,
+    "le_10_days_sku_count": 29,
+    "le_10_days_avg_defect_pct": 1.57,
+    "gt_10_days_sku_count": 71,
+    "gt_10_days_avg_defect_pct": 2.57
+  },
+  "low_stock": {
+    "threshold_units_lt": 20,
+    "sku_count": 27,
+    "revenue": 172898.77,
+    "revenue_rounded": 172899,
+    "revenue_share_pct": 29.9,
+    "by_action": [
+      {
+        "action": "Reorder now",
+        "inspection_status": "Pass",
+        "sku_count": 6,
+        "revenue": 39335.36,
+        "revenue_rounded": 39335,
+        "revenue_share_total_pct": 6.8
+      },
+      {
+        "action": "Inspect first",
+        "inspection_status": "Pending",
+        "sku_count": 11,
+        "revenue": 75332.79,
+        "revenue_rounded": 75333,
+        "revenue_share_total_pct": 13.0
+      },
+      {
+        "action": "Fix quality first",
+        "inspection_status": "Fail",
+        "sku_count": 10,
+        "revenue": 58230.63,
+        "revenue_rounded": 58231,
+        "revenue_share_total_pct": 10.1
+      }
+    ],
+    "zero_stock_skus": [
+      {
+        "sku": "SKU68",
+        "product_type": "Haircare",
+        "supplier": "Supplier 2",
+        "inspection_result": "Fail",
+        "stock_level": 0,
+        "revenue_rounded": 3550,
+        "action": "Fix quality first"
+      }
+    ],
+    "skus": [
+      {
+        "sku": "SKU68",
+        "product_type": "Haircare",
+        "supplier": "Supplier 2",
+        "stock_level": 0,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 1.98,
+        "supplier_lead_time_days": 2,
+        "revenue_rounded": 3550,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU33",
+        "product_type": "Cosmetics",
+        "supplier": "Supplier 5",
+        "stock_level": 4,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 3.54,
+        "supplier_lead_time_days": 1,
+        "revenue_rounded": 5150,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU87",
+        "product_type": "Haircare",
+        "supplier": "Supplier 3",
+        "stock_level": 5,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 3.69,
+        "supplier_lead_time_days": 27,
+        "revenue_rounded": 5134,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU4",
+        "product_type": "Skincare",
+        "supplier": "Supplier 1",
+        "stock_level": 5,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 3.15,
+        "supplier_lead_time_days": 5,
+        "revenue_rounded": 2687,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU58",
+        "product_type": "Skincare",
+        "supplier": "Supplier 3",
+        "stock_level": 10,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 1.73,
+        "supplier_lead_time_days": 18,
+        "revenue_rounded": 2021,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU66",
+        "product_type": "Skincare",
+        "supplier": "Supplier 5",
+        "stock_level": 13,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 3.45,
+        "supplier_lead_time_days": 24,
+        "revenue_rounded": 8368,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU44",
+        "product_type": "Cosmetics",
+        "supplier": "Supplier 2",
+        "stock_level": 13,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 2.96,
+        "supplier_lead_time_days": 7,
+        "revenue_rounded": 7152,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU85",
+        "product_type": "Cosmetics",
+        "supplier": "Supplier 5",
+        "stock_level": 15,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 1.37,
+        "supplier_lead_time_days": 4,
+        "revenue_rounded": 8685,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU73",
+        "product_type": "Cosmetics",
+        "supplier": "Supplier 4",
+        "stock_level": 17,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 4.62,
+        "supplier_lead_time_days": 13,
+        "revenue_rounded": 7911,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU36",
+        "product_type": "Skincare",
+        "supplier": "Supplier 2",
+        "stock_level": 18,
+        "inspection_result": "Fail",
+        "defect_rate_pct": 3.81,
+        "supplier_lead_time_days": 26,
+        "revenue_rounded": 7573,
+        "action": "Fix quality first"
+      },
+      {
+        "sku": "SKU2",
+        "product_type": "Haircare",
+        "supplier": "Supplier 1",
+        "stock_level": 1,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 4.58,
+        "supplier_lead_time_days": 12,
+        "revenue_rounded": 9578,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU24",
+        "product_type": "Haircare",
+        "supplier": "Supplier 2",
+        "stock_level": 4,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 3.69,
+        "supplier_lead_time_days": 28,
+        "revenue_rounded": 9049,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU47",
+        "product_type": "Skincare",
+        "supplier": "Supplier 1",
+        "stock_level": 4,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 0.38,
+        "supplier_lead_time_days": 10,
+        "revenue_rounded": 7089,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU8",
+        "product_type": "Cosmetics",
+        "supplier": "Supplier 4",
+        "stock_level": 5,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 2.71,
+        "supplier_lead_time_days": 13,
+        "revenue_rounded": 7517,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU57",
+        "product_type": "Haircare",
+        "supplier": "Supplier 2",
+        "stock_level": 5,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 2.51,
+        "supplier_lead_time_days": 21,
+        "revenue_rounded": 1606,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU78",
+        "product_type": "Haircare",
+        "supplier": "Supplier 5",
+        "stock_level": 5,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 4.1,
+        "supplier_lead_time_days": 25,
+        "revenue_rounded": 1292,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU31",
+        "product_type": "Skincare",
+        "supplier": "Supplier 3",
+        "stock_level": 6,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 2.99,
+        "supplier_lead_time_days": 24,
+        "revenue_rounded": 9655,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU18",
+        "product_type": "Haircare",
+        "supplier": "Supplier 2",
+        "stock_level": 10,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 2.23,
+        "supplier_lead_time_days": 18,
+        "revenue_rounded": 9365,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU6",
+        "product_type": "Skincare",
+        "supplier": "Supplier 3",
+        "stock_level": 11,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 1.0,
+        "supplier_lead_time_days": 14,
+        "revenue_rounded": 7823,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU9",
+        "product_type": "Skincare",
+        "supplier": "Supplier 2",
+        "stock_level": 14,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 3.84,
+        "supplier_lead_time_days": 29,
+        "revenue_rounded": 4971,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU95",
+        "product_type": "Haircare",
+        "supplier": "Supplier 4",
+        "stock_level": 15,
+        "inspection_result": "Pending",
+        "defect_rate_pct": 1.21,
+        "supplier_lead_time_days": 18,
+        "revenue_rounded": 7386,
+        "action": "Inspect first"
+      },
+      {
+        "sku": "SKU34",
+        "product_type": "Skincare",
+        "supplier": "Supplier 1",
+        "stock_level": 1,
+        "inspection_result": "Pass",
+        "defect_rate_pct": 0.65,
+        "supplier_lead_time_days": 4,
+        "revenue_rounded": 9062,
+        "action": "Reorder now"
+      },
+      {
+        "sku": "SKU16",
+        "product_type": "Skincare",
+        "supplier": "Supplier 1",
+        "stock_level": 2,
+        "inspection_result": "Pass",
+        "defect_rate_pct": 1.01,
+        "supplier_lead_time_days": 3,
+        "revenue_rounded": 6454,
+        "action": "Reorder now"
+      },
+      {
+        "sku": "SKU15",
+        "product_type": "Skincare",
+        "supplier": "Supplier 1",
+        "stock_level": 9,
+        "inspection_result": "Pass",
+        "defect_rate_pct": 2.26,
+        "supplier_lead_time_days": 14,
+        "revenue_rounded": 5442,
+        "action": "Reorder now"
+      },
+      {
+        "sku": "SKU70",
+        "product_type": "Haircare",
+        "supplier": "Supplier 1",
+        "stock_level": 10,
+        "inspection_result": "Pass",
+        "defect_rate_pct": 1.83,
+        "supplier_lead_time_days": 22,
+        "revenue_rounded": 7015,
+        "action": "Reorder now"
+      },
+      {
+        "sku": "SKU67",
+        "product_type": "Skincare",
+        "supplier": "Supplier 1",
+        "stock_level": 12,
+        "inspection_result": "Pass",
+        "defect_rate_pct": 0.13,
+        "supplier_lead_time_days": 10,
+        "revenue_rounded": 9474,
+        "action": "Reorder now"
+      },
+      {
+        "sku": "SKU75",
+        "product_type": "Skincare",
+        "supplier": "Supplier 1",
+        "stock_level": 16,
+        "inspection_result": "Pass",
+        "defect_rate_pct": 2.03,
+        "supplier_lead_time_days": 25,
+        "revenue_rounded": 1889,
+        "action": "Reorder now"
+      }
+    ]
+  },
+  "transport": {
+    "by_mode": [
+      {
+        "mode": "Road",
+        "sku_count": 29,
+        "avg_shipping_days": 4.7,
+        "avg_shipping_days_exact": 4.724137931034483,
+        "avg_transport_cost_per_sku": 553,
+        "avg_transport_cost_exact": 553.39,
+        "total_transport_cost": 16048
+      },
+      {
+        "mode": "Air",
+        "sku_count": 26,
+        "avg_shipping_days": 5.1,
+        "avg_shipping_days_exact": 5.115384615384615,
+        "avg_transport_cost_per_sku": 562,
+        "avg_transport_cost_exact": 561.71,
+        "total_transport_cost": 14605
+      },
+      {
+        "mode": "Rail",
+        "sku_count": 28,
+        "avg_shipping_days": 6.6,
+        "avg_shipping_days_exact": 6.571428571428571,
+        "avg_transport_cost_per_sku": 542,
+        "avg_transport_cost_exact": 541.75,
+        "total_transport_cost": 15169
+      },
+      {
+        "mode": "Sea",
+        "sku_count": 17,
+        "avg_shipping_days": 7.1,
+        "avg_shipping_days_exact": 7.117647058823529,
+        "avg_transport_cost_per_sku": 418,
+        "avg_transport_cost_exact": 417.82,
+        "total_transport_cost": 7103
+      }
+    ],
+    "by_route": [
+      {
+        "route": "Route A",
+        "sku_count": 43,
+        "avg_transport_cost_per_sku": 485,
+        "avg_transport_cost_exact": 485.48,
+        "avg_shipping_days": 6.0
+      },
+      {
+        "route": "Route B",
+        "sku_count": 37,
+        "avg_transport_cost_per_sku": 596,
+        "avg_transport_cost_exact": 595.66,
+        "avg_shipping_days": 5.7
+      },
+      {
+        "route": "Route C",
+        "sku_count": 20,
+        "avg_transport_cost_per_sku": 500,
+        "avg_transport_cost_exact": 500.47,
+        "avg_shipping_days": 5.2
+      }
+    ]
+  },
+  "product_types": [
+    {
+      "product_type": "Cosmetics",
+      "sku_count": 26,
+      "revenue_rounded": 161521,
+      "revenue_share_pct": 28.0,
+      "avg_defect_rate_pct": 1.92
+    },
+    {
+      "product_type": "Haircare",
+      "sku_count": 34,
+      "revenue_rounded": 174455,
+      "revenue_share_pct": 30.2,
+      "avg_defect_rate_pct": 2.48
+    },
+    {
+      "product_type": "Skincare",
+      "sku_count": 40,
+      "revenue_rounded": 241628,
+      "revenue_share_pct": 41.8,
+      "avg_defect_rate_pct": 2.33
+    }
+  ],
+  "permutation_tests_quoted": {
+    "distinguishable_from_chance": {
+      "fail_rate_by_supplier_p": 0.003,
+      "defect_rate_gt10_vs_le10_days_p": 0.002,
+      "shipping_time_by_mode_p": 0.005
+    },
+    "not_distinguishable_from_chance": {
+      "avg_defect_rate_by_supplier_p": 0.35,
+      "transport_cost_by_mode_p": 0.27,
+      "transport_cost_by_route_p": 0.14
+    },
+    "note": "Pre-computed permutation test p-values quoted as given."
+  }
+}

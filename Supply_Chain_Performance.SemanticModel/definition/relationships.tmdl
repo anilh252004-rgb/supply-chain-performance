@@ -1,0 +1,12 @@
+relationship FactSupply_DimSupplier
+	fromColumn: FactSupply.Supplier
+	toColumn: DimSupplier.Supplier
+
+relationship FactSupply_DimProductType
+	fromColumn: FactSupply.'Product Type'
+	toColumn: DimProductType.'Product Type'
+
+relationship FactSupply_DimTransport
+	fromColumn: FactSupply.'Transport Mode'
+	toColumn: DimTransport.'Transport Mode'
+

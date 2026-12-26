@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supply Chain Performance</title>
+  <meta name="description" content="Procurement, supplier quality, low-stock triage, and logistics analysis across 100 SKUs and 5 suppliers built in Power BI.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFFFFF;
+      --surface: #F7F9F9;
+      --border: #D9E2E2;
+      --border-strong: #B4C3C4;
+      --text: #161F20;
+      --muted: #4D5D5E;
+      --accent: #0F6E73;
+      --accent-text: #0F6E73;
+      --accent-hover: #0B5559;
+      --accent-soft: #E9F3F3;
+      --fail: #D03B3B;
+      --fail-text: #D03B3B;
+      --fail-soft: #FBECEC;
+      --pending-bg: #EEF2F2;
+      --pending-text: #3A4849;
+      --focus: #0F6E73;
+      --max-w: 1080px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101516;
+        --surface: #171E20;
+        --border: #2A3537;
+        --border-strong: #415154;
+        --text: #ECF2F2;
+        --muted: #A5B4B6;
+        --accent: #0F6E73;
+        --accent-text: #5EC0C5;
+        --accent-hover: #14868C;
+        --accent-soft: #132C2E;
+        --fail: #D03B3B;
+        --fail-text: #F07373;
+        --fail-soft: #2E191B;
+        --pending-bg: #222C2E;
+        --pending-text: #C4D0D2;
+        --focus: #5EC0C5;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 28px;
+      background-color: var(--bg);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .summary {
+      margin: 0 0 20px;
+      max-width: 74ch;
+      font-size: 1.0625rem;
+      color: var(--text);
+    }
+
+    .link-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 5px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .btn:hover {
+      border-color: var(--accent-text);
+      color: var(--accent-text);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .scope-note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    main {
+      padding: 12px 0 48px;
+    }
+
+    section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child {
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.375rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+    }
+
+    .section-intro {
+      margin: 0 0 20px;
+      max-width: 74ch;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Findings */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .finding-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .finding-card.finding-fail {
+      border-top-color: var(--fail);
+    }
+
+    .finding-label {
+      margin: 0 0 6px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .finding-metric {
+      margin: 0 0 10px;
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+    }
+
+    .finding-metric.metric-fail {
+      color: var(--fail-text);
+    }
+
+    .finding-body {
+      margin: 0 0 14px;
+      font-size: 0.9375rem;
+      color: var(--text);
+    }
+
+    .finding-action {
+      margin: auto 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .finding-action strong {
+      color: var(--text);
+    }
+
+    /* Dashboard screenshots */
+    .shots-list {
+      display: grid;
+      gap: 24px;
+    }
+
+    .shot-figure {
+      margin: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .shot-link {
+      display: block;
+      text-decoration: none;
+    }
+
+    .shot-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shot-figure figcaption {
+      padding: 14px 16px;
+      font-size: 0.925rem;
+      color: var(--muted);
+    }
+
+    .shot-figure figcaption strong {
+      color: var(--text);
+    }
+
+    .shot-open-hint {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* Interactive table */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-text);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .filter-btn.filter-fail[aria-pressed="true"] {
+      background-color: var(--fail);
+      border-color: var(--fail);
+      color: #FFFFFF;
+    }
+
+    .table-status {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead th.num {
+      text-align: right;
+    }
+
+    .sort-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--text);
+      width: 100%;
+      padding: 11px 12px;
+      text-align: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    thead th.num .sort-btn {
+      justify-content: flex-end;
+    }
+
+    .sort-btn:hover {
+      color: var(--accent-text);
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--muted);
+      opacity: 0.35;
+      flex-shrink: 0;
+    }
+
+    th[aria-sort="ascending"] .sort-indicator {
+      border-top: 0;
+      border-bottom: 5px solid var(--accent-text);
+      opacity: 1;
+    }
+
+    th[aria-sort="descending"] .sort-indicator {
+      border-top: 5px solid var(--accent-text);
+      border-bottom: 0;
+      opacity: 1;
+    }
+
+    tbody td,
+    tfoot td,
+    tfoot th {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface);
+    }
+
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td.sku-cell {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tfoot {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      font-weight: 700;
+    }
+
+    tfoot td,
+    tfoot th {
+      border-bottom: 0;
+      text-align: left;
+    }
+
+    tfoot td.num {
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .badge-reorder {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .badge-inspect {
+      background-color: var(--pending-bg);
+      color: var(--pending-text);
+    }
+
+    .badge-fail {
+      background-color: var(--fail-soft);
+      color: var(--fail-text);
+    }
+
+    /* Methodology */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .method-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    .method-item p {
+      margin: 0;
+      font-size: 0.925rem;
+      color: var(--muted);
+    }
+
+    .method-item code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
+    /* Limitations */
+    .limits-list {
+      margin: 0;
+      padding-left: 20px;
+      max-width: 78ch;
+    }
+
+    .limits-list li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .limits-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .findings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 26px 0 22px;
+      }
+
+      section {
+        padding: 24px 0;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .filter-btn {
+        font-size: 0.8125rem;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <p class="eyebrow">Procurement &amp; Supply Chain Case Study</p>
+      <h1>Supply Chain Performance</h1>
+      <p class="summary">Across 100 SKUs and 5 suppliers, 61.0% of inspected SKUs failed quality checks (including all 12 inspected SKUs from Supplier 4), while 27 low-stock SKUs representing 29.9% of total revenue require three separate replenishment actions.</p>
+      <nav class="link-bar" aria-label="Project files and links">
+        <a class="btn btn-primary" href="Supply_Chain_Performance_Report.docx">Download report (.docx)</a>
+        <a class="btn" href="https://github.com/anilh252004-rgb/supply-chain-performance/raw/main/Supply_Chain_Performance.pbix">Download Power BI file (.pbix)</a>
+        <a class="btn" href="https://github.com/anilh252004-rgb/supply-chain-performance">Source code on GitHub</a>
+      </nav>
+      <p class="scope-note">Dataset: 100 SKUs, 5 suppliers, 577,605 total revenue, 46,099 units sold, 52,925 total transport cost (9.2% of revenue). Revenue and cost are in the source file's currency units.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section id="findings" aria-labelledby="findings-heading">
+        <h2 id="findings-heading">Key findings</h2>
+        <p class="section-intro">Each finding below pairs a verified figure from the dataset with a concrete procurement action. Permutation tests were used to separate group differences from random variation.</p>
+        <div class="findings-grid">
+          <article class="finding-card finding-fail">
+            <p class="finding-label">Supplier quality</p>
+            <p class="finding-metric metric-fail">61.0% fail rate (Supplier 4: 100%)</p>
+            <p class="finding-body">36 of 59 inspected SKUs failed quality checks, while 41 remain pending. Supplier 4 failed 12 of 12 inspected SKUs (0 passed, 6 pending), versus 31.6% at Supplier 1 (6 of 19 inspected; 13 passed). Supplier fail-rate gaps are distinguishable from chance (p = 0.003); average defect rates by supplier (1.80% to 2.67%) are too close to rank (p = 0.35).</p>
+            <p class="finding-action"><strong>What to do:</strong> Pause volume growth with Supplier 4 until root causes are fixed, inspect its 6 pending SKUs before release, and evaluate shifting eligible SKUs toward Supplier 1 (31.6% fail rate, 27.3% revenue share).</p>
+          </article>
+
+          <article class="finding-card">
+            <p class="finding-label">Low-stock triage</p>
+            <p class="finding-metric">27 SKUs (29.9% of revenue)</p>
+            <p class="finding-body">27 SKUs have fewer than 20 units on hand, accounting for 172,899 of 577,605 total revenue. Only 6 passed inspection (39,335; all supplied by Supplier 1). Another 11 are pending inspection (75,333), and 10 failed inspection (58,231), including SKU68 at 0 units in stock.</p>
+            <p class="finding-action"><strong>What to do:</strong> Avoid blanket reorders. Reorder the 6 passed SKUs immediately, prioritize inspection for the 11 pending SKUs (starting with high-revenue items such as SKU31 and SKU2), and resolve quality issues before reordering the 10 failed SKUs.</p>
+          </article>
+
+          <article class="finding-card">
+            <p class="finding-label">Lead time and defects</p>
+            <p class="finding-metric">1.57% vs 2.57% defect rate</p>
+            <p class="finding-body">SKUs with supplier lead times of 1-10 days (n = 29) average a 1.57% defect rate, compared with 2.57% above 10 days (n = 71; 2.42% at 11-20 days and 2.66% at 21-30 days; r = 0.30, p = 0.002). This is an association, not proof that longer lead times cause defects. For shipping, Road (4.7 days) and Air (5.1) are faster than Rail (6.6) and Sea (7.1; p = 0.005), while transport cost differences by mode (p = 0.27) and route (p = 0.14) could be chance.</p>
+            <p class="finding-action"><strong>What to do:</strong> Add tighter pre-shipment or incoming quality checks for orders with lead times above 10 days, and audit supplier processes before assuming lead-time reduction alone will lower defects.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="dashboard" aria-labelledby="dashboard-heading">
+        <h2 id="dashboard-heading">The dashboard</h2>
+        <p class="section-intro">The images below are static screenshots of three of the four Power BI report pages (the fourth documents the data and its limits). The interactive version with slicers and cross-filtering requires <a href="https://github.com/anilh252004-rgb/supply-chain-performance/raw/main/Supply_Chain_Performance.pbix">downloading the .pbix file</a> and opening it in Power BI Desktop (free, Windows). Select any screenshot to view the full-size image (1340 x 754).</p>
+        <div class="shots-list">
+          <figure class="shot-figure">
+            <a class="shot-link" href="images/1_overview.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="images/1_overview.jpg" width="1340" height="754" alt="Power BI Page 1 Overview showing six KPI cards (577,605 total revenue, 46,099 units sold, 17.1 days average supplier lead time, 2.28% average defect rate, 61.0% fail rate on inspected SKUs, 27 low-stock SKUs), revenue by supplier, inspection results stacked bar chart by supplier, revenue by product type, revenue by location, and key findings summary.">
+            </a>
+            <figcaption>
+              <strong>Page 1: Overview.</strong> Top-level KPIs, revenue by supplier, product type, and location, plus stacked inspection counts (Pass, Fail, Pending) across all five suppliers. <a class="shot-open-hint" href="images/1_overview.jpg" target="_blank" rel="noopener noreferrer">Open full image</a>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-figure">
+            <a class="shot-link" href="images/2_supplier_quality.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="images/2_supplier_quality.jpg" width="1340" height="754" loading="lazy" alt="Power BI Page 2 Supplier Quality showing a supplier scorecard table sorted by highest fail rate first (Supplier 4 at 100.0%, Supplier 5 at 70.0%, Supplier 2 at 61.5%, Supplier 3 at 60.0%, Supplier 1 at 31.6%), horizontal fail rate bar chart, average defect rate by supplier lead-time band (1.57%, 2.42%, 2.66%), and a scatter plot of lead time versus defect rate (r = 0.30).">
+            </a>
+            <figcaption>
+              <strong>Page 2: Supplier Quality.</strong> Supplier scorecard sorted by fail rate (excluding Pending SKUs from the denominator), defect rates across lead-time bands, and SKU-level lead time versus defect rate scatter plot. <a class="shot-open-hint" href="images/2_supplier_quality.jpg" target="_blank" rel="noopener noreferrer">Open full image</a>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-figure">
+            <a class="shot-link" href="images/3_inventory_logistics.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="images/3_inventory_logistics.jpg" width="1340" height="754" loading="lazy" alt="Power BI Page 3 Inventory and Logistics showing a table of 27 low-stock SKUs sorted by revenue totaling 172,899, action counts bar chart (11 Inspect first, 10 Fix quality first, 6 Reorder now), average shipping days by mode (Road 4.7, Air 5.1, Rail 6.6, Sea 7.1), transport cost per SKU by mode, and transport cost per SKU by route.">
+            </a>
+            <figcaption>
+              <strong>Page 3: Inventory &amp; Logistics.</strong> Low-stock SKU action list (fewer than 20 units), action-count breakdown, average shipping days by transport mode, and transport cost per SKU by mode and route. <a class="shot-open-hint" href="images/3_inventory_logistics.jpg" target="_blank" rel="noopener noreferrer">Open full image</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="low-stock" aria-labelledby="low-stock-heading">
+        <h2 id="low-stock-heading">Low-stock SKU action table</h2>
+        <p class="section-intro">All 27 SKUs with Stock levels &lt; 20 computed from <code>data/supply_chain_data.csv</code>. Action rules map inspection status to next step: Pass -&gt; Reorder now (6), Pending -&gt; Inspect first (11), Fail -&gt; Fix quality first (10). Filter by action or click any column header to sort.</p>
+
+        <div class="table-controls">
+          <div class="filter-group" role="group" aria-label="Filter low-stock SKUs by action">
+            <button type="button" class="filter-btn" data-filter="All" aria-pressed="true">All (27)</button>
+            <button type="button" class="filter-btn" data-filter="Reorder now" aria-pressed="false">Reorder now (6)</button>
+            <button type="button" class="filter-btn" data-filter="Inspect first" aria-pressed="false">Inspect first (11)</button>
+            <button type="button" class="filter-btn filter-fail" data-filter="Fix quality first" aria-pressed="false">Fix quality first (10)</button>
+          </div>
+          <p class="table-status" id="table-status" aria-live="polite">Showing 27 of 27 SKUs | Revenue: 172,899</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-key="sku">SKU <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-key="action">Action <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-key="supplier">Supplier <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-key="productType">Product Type <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-key="stock">Stock <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-key="leadTime">Lead Time (days) <span class="sort-indicator" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num" aria-sort="descending"><button type="button" class="sort-btn" data-key="revenue">Revenue <span class="sort-indicator" aria-hidden="true"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="sku-tbody">
+              <tr><td colspan="7">Enable JavaScript to view and sort the interactive low-stock SKU table.</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="6" id="total-label">Total (27 SKUs)</th>
+                <td class="num" id="total-revenue">172,899</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section id="methodology" aria-labelledby="methodology-heading">
+        <h2 id="methodology-heading">How it was built</h2>
+        <p class="section-intro">Built as a Power BI Project (.pbip) with version-controlled TMDL and PBIR definitions, backed by statistical checks on the raw CSV.</p>
+        <div class="method-grid">
+          <div class="method-item">
+            <h3>Power Query (M)</h3>
+            <p>Loads <code>data/supply_chain_data.csv</code> through a <code>DataFile</code> parameter, enforces data types, normalizes product type casing, and adds two derived columns: <code>Lead Time Band</code> (1-10, 11-20, 21-30 days) and <code>Stock Action</code> based on Stock levels &lt; 20 and inspection result.</p>
+          </div>
+          <div class="method-item">
+            <h3>Star schema</h3>
+            <p>Separates one fact table (<code>FactSupply</code>, 100 rows at SKU grain) from three dimension tables (<code>DimSupplier</code>, <code>DimProductType</code>, <code>DimTransport</code>) linked via one-to-many relationships, plus a dedicated <code>_Measures</code> table.</p>
+          </div>
+          <div class="method-item">
+            <h3>18 DAX measures</h3>
+            <p>Covers Sales, Supplier, Quality, Inventory, and Logistics display folders. Key calculations include <code>Fail Rate %</code> (Failed / Inspected, excluding Pending SKUs), <code>Revenue Share %</code>, <code>Low Stock SKUs</code>, <code>Low Stock Revenue %</code>, and <code>Transport Cost % Revenue</code>.</p>
+          </div>
+          <div class="method-item">
+            <h3>Permutation tests</h3>
+            <p>Used to verify which group gaps stand out from chance before reporting. Distinguishable from chance: fail rate by supplier (p = 0.003), defect rate above vs up to 10 lead-time days (p = 0.002), shipping time by mode (p = 0.005). Not distinguishable from chance: defect rate by supplier (p = 0.35), transport cost by mode (p = 0.27), transport cost by route (p = 0.14).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="limitations" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <p class="section-intro">The results should be read as a portfolio demonstration of analytical and procurement workflow rather than live company evidence.</p>
+        <ul class="limits-list">
+          <li><strong>No dates in the dataset:</strong> Without order, delivery, or promised dates, on-time in-full (OTIF), seasonality, and performance trends over time cannot be calculated.</li>
+          <li><strong>Likely synthetic practice dataset:</strong> Distributions and column structures point to a synthetic sample dataset rather than operational ERP exports.</li>
+          <li><strong>Revenue mismatch:</strong> Reported revenue differs from Price multiplied by Number of products sold by more than 5% for 97 of 100 SKUs; revenue is reported as given in the source file.</li>
+          <li><strong>Small group sizes:</strong> With 100 SKUs total, subgroups are small (for example, Supplier 3 has 5 inspected SKUs and Sea transport has 17 SKUs), which limits statistical precision.</li>
+          <li><strong>Assumed column meanings:</strong> Several source headers lack definitions (such as <code>Lead time</code> versus <code>Lead times</code>, <code>Costs</code> versus <code>Shipping costs</code>, and unspecified currency units), so working interpretations are stated explicitly.</li>
+          <li><strong>41 SKUs pending inspection:</strong> More than two-fifths of the catalog has no final pass or fail result yet, so supplier fail rates could shift once pending inspections close.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="Supply_Chain_Performance_Report.docx">Report (.docx)</a>
+        <a href="https://github.com/anilh252004-rgb/supply-chain-performance/raw/main/Supply_Chain_Performance.pbix">Power BI (.pbix)</a>
+        <a href="https://github.com/anilh252004-rgb/supply-chain-performance">GitHub repository</a>
+      </div>
+      <span>Static project page. Self-contained HTML with no external assets or tracking.</span>
+    </div>
+  </footer>
+
+  <script id="low-stock-data" type="application/json">[{"sku":"SKU31","action":"Inspect first","supplier":"Supplier 3","productType":"Skincare","stock":6,"leadTime":24,"revenue":9655.14},{"sku":"SKU2","action":"Inspect first","supplier":"Supplier 1","productType":"Haircare","stock":1,"leadTime":12,"revenue":9577.75},{"sku":"SKU67","action":"Reorder now","supplier":"Supplier 1","productType":"Skincare","stock":12,"leadTime":10,"revenue":9473.8},{"sku":"SKU18","action":"Inspect first","supplier":"Supplier 2","productType":"Haircare","stock":10,"leadTime":18,"revenue":9364.67},{"sku":"SKU34","action":"Reorder now","supplier":"Supplier 1","productType":"Skincare","stock":1,"leadTime":4,"revenue":9061.71},{"sku":"SKU24","action":"Inspect first","supplier":"Supplier 2","productType":"Haircare","stock":4,"leadTime":28,"revenue":9049.08},{"sku":"SKU85","action":"Fix quality first","supplier":"Supplier 5","productType":"Cosmetics","stock":15,"leadTime":4,"revenue":8684.61},{"sku":"SKU66","action":"Fix quality first","supplier":"Supplier 5","productType":"Skincare","stock":13,"leadTime":24,"revenue":8367.72},{"sku":"SKU73","action":"Fix quality first","supplier":"Supplier 4","productType":"Cosmetics","stock":17,"leadTime":13,"revenue":7910.89},{"sku":"SKU6","action":"Inspect first","supplier":"Supplier 3","productType":"Skincare","stock":11,"leadTime":14,"revenue":7823.48},{"sku":"SKU36","action":"Fix quality first","supplier":"Supplier 2","productType":"Skincare","stock":18,"leadTime":26,"revenue":7573.4},{"sku":"SKU8","action":"Inspect first","supplier":"Supplier 4","productType":"Cosmetics","stock":5,"leadTime":13,"revenue":7517.36},{"sku":"SKU95","action":"Inspect first","supplier":"Supplier 4","productType":"Haircare","stock":15,"leadTime":18,"revenue":7386.36},{"sku":"SKU44","action":"Fix quality first","supplier":"Supplier 2","productType":"Cosmetics","stock":13,"leadTime":7,"revenue":7152.29},{"sku":"SKU47","action":"Inspect first","supplier":"Supplier 1","productType":"Skincare","stock":4,"leadTime":10,"revenue":7089.47},{"sku":"SKU70","action":"Reorder now","supplier":"Supplier 1","productType":"Haircare","stock":10,"leadTime":22,"revenue":7014.89},{"sku":"SKU16","action":"Reorder now","supplier":"Supplier 1","productType":"Skincare","stock":2,"leadTime":3,"revenue":6453.8},{"sku":"SKU15","action":"Reorder now","supplier":"Supplier 1","productType":"Skincare","stock":9,"leadTime":14,"revenue":5442.09},{"sku":"SKU33","action":"Fix quality first","supplier":"Supplier 5","productType":"Cosmetics","stock":4,"leadTime":1,"revenue":5150.0},{"sku":"SKU87","action":"Fix quality first","supplier":"Supplier 3","productType":"Haircare","stock":5,"leadTime":27,"revenue":5133.85},{"sku":"SKU9","action":"Inspect first","supplier":"Supplier 2","productType":"Skincare","stock":14,"leadTime":29,"revenue":4971.15},{"sku":"SKU68","action":"Fix quality first","supplier":"Supplier 2","productType":"Haircare","stock":0,"leadTime":2,"revenue":3550.22},{"sku":"SKU4","action":"Fix quality first","supplier":"Supplier 1","productType":"Skincare","stock":5,"leadTime":5,"revenue":2686.51},{"sku":"SKU58","action":"Fix quality first","supplier":"Supplier 3","productType":"Skincare","stock":10,"leadTime":18,"revenue":2021.15},{"sku":"SKU75","action":"Reorder now","supplier":"Supplier 1","productType":"Skincare","stock":16,"leadTime":25,"revenue":1889.07},{"sku":"SKU57","action":"Inspect first","supplier":"Supplier 2","productType":"Haircare","stock":5,"leadTime":21,"revenue":1605.87},{"sku":"SKU78","action":"Inspect first","supplier":"Supplier 5","productType":"Haircare","stock":5,"leadTime":25,"revenue":1292.46}]</script>
+
+  <script>
+    (function () {
+      var dataEl = document.getElementById("low-stock-data");
+      var rows = JSON.parse(dataEl.textContent);
+      var tbody = document.getElementById("sku-tbody");
+      var statusEl = document.getElementById("table-status");
+      var totalLabelEl = document.getElementById("total-label");
+      var totalRevenueEl = document.getElementById("total-revenue");
+      var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+      var sortButtons = Array.prototype.slice.call(document.querySelectorAll(".sort-btn"));
+
+      var currentFilter = "All";
+      var sortKey = "revenue";
+      var sortDir = "desc";
+
+      var numFormatter = new Intl.NumberFormat("en-US");
+
+      function skuNum(sku) {
+        return parseInt(sku.replace(/[^0-9]/g, ""), 10) || 0;
+      }
+
+      function badgeClass(action) {
+        if (action === "Reorder now") return "badge badge-reorder";
+        if (action === "Fix quality first") return "badge badge-fail";
+        return "badge badge-inspect";
+      }
+
+      function compareRows(a, b) {
+        var dir = sortDir === "asc" ? 1 : -1;
+        if (sortKey === "sku") {
+          return (skuNum(a.sku) - skuNum(b.sku)) * dir;
+        }
+        if (sortKey === "stock" || sortKey === "leadTime" || sortKey === "revenue") {
+          return (a[sortKey] - b[sortKey]) * dir;
+        }
+        var cmp = a[sortKey].localeCompare(b[sortKey]);
+        if (cmp !== 0) return cmp * dir;
+        return (b.revenue - a.revenue);
+      }
+
+      function updateSortHeaders() {
+        sortButtons.forEach(function (btn) {
+          var th = btn.parentElement;
+          if (btn.getAttribute("data-key") === sortKey) {
+            th.setAttribute("aria-sort", sortDir === "asc" ? "ascending" : "descending");
+          } else {
+            th.setAttribute("aria-sort", "none");
+          }
+        });
+      }
+
+      function render() {
+        var visible = currentFilter === "All"
+          ? rows.slice()
+          : rows.filter(function (r) { return r.action === currentFilter; });
+
+        visible.sort(compareRows);
+
+        var frag = document.createDocumentFragment();
+        var sumRevenue = 0;
+
+        visible.forEach(function (r) {
+          sumRevenue += r.revenue;
+          var tr = document.createElement("tr");
+
+          var tdSku = document.createElement("td");
+          tdSku.className = "sku-cell";
+          tdSku.textContent = r.sku;
+
+          var tdAction = document.createElement("td");
+          var span = document.createElement("span");
+          span.className = badgeClass(r.action);
+          span.textContent = r.action;
+          tdAction.appendChild(span);
+
+          var tdSupplier = document.createElement("td");
+          tdSupplier.textContent = r.supplier;
+
+          var tdType = document.createElement("td");
+          tdType.textContent = r.productType;
+
+          var tdStock = document.createElement("td");
+          tdStock.className = "num";
+          tdStock.textContent = String(r.stock);
+
+          var tdLead = document.createElement("td");
+          tdLead.className = "num";
+          tdLead.textContent = String(r.leadTime);
+
+          var tdRev = document.createElement("td");
+          tdRev.className = "num";
+          tdRev.textContent = numFormatter.format(Math.round(r.revenue));
+
+          tr.appendChild(tdSku);
+          tr.appendChild(tdAction);
+          tr.appendChild(tdSupplier);
+          tr.appendChild(tdType);
+          tr.appendChild(tdStock);
+          tr.appendChild(tdLead);
+          tr.appendChild(tdRev);
+          frag.appendChild(tr);
+        });
+
+        tbody.textContent = "";
+        tbody.appendChild(frag);
+
+        var formattedTotal = numFormatter.format(Math.round(sumRevenue));
+        var filterNote = currentFilter === "All" ? "" : " (" + currentFilter + ")";
+        statusEl.textContent = "Showing " + visible.length + " of " + rows.length + " SKUs" + filterNote + " | Revenue: " + formattedTotal;
+        totalLabelEl.textContent = "Total (" + visible.length + " SKUs)";
+        totalRevenueEl.textContent = formattedTotal;
+
+        updateSortHeaders();
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          render();
+        });
+      });
+
+      sortButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-key");
+          if (key === sortKey) {
+            sortDir = sortDir === "asc" ? "desc" : "asc";
+          } else {
+            sortKey = key;
+            sortDir = (key === "revenue" || key === "leadTime") ? "desc" : "asc";
+          }
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

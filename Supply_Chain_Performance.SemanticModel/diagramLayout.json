@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 925.9758312377005,
+            "y": 193.44436652745102
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "a68d75d3-b542-4009-882d-97d25201baf3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DimProductType",
+          "nodeLineageTag": "c502766b-82e1-49a0-b489-8d323eda8095",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 493.89816770601175,
+            "y": 582.888733054902
+          },
+          "nodeIndex": "DimSupplier",
+          "nodeLineageTag": "06597c6a-7eaf-4575-bcfa-def89acd127e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 539.06111384374981,
+            "y": 140.54595061370634
+          },
+          "nodeIndex": "DimTransport",
+          "nodeLineageTag": "922b06bb-36c1-4b73-94d0-406409158534",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 161.47623368877481,
+            "y": 139.303852899927
+          },
+          "nodeIndex": "FactSupply",
+          "nodeLineageTag": "be842000-8b59-4ef1-86f4-cd0f145fb7a6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

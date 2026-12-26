@@ -1,0 +1,6 @@
+/// Full path of the CSV file. Change it here if the folder moves.
+expression DataFile = "D:\data project\Supply-Chain-Dashboard\data\supply_chain_data.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8c80b366-52ee-46d5-88a5-c3309dea7735
+
+	annotation PBI_ResultType = Text
+

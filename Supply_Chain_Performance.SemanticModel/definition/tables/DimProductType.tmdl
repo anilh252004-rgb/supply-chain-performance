@@ -1,0 +1,20 @@
+table DimProductType
+	lineageTag: c502766b-82e1-49a0-b489-8d323eda8095
+
+	column 'Product Type'
+		dataType: string
+		isKey
+		lineageTag: c53873bc-ea85-474e-98e9-622b0f04254d
+		summarizeBy: none
+		sourceColumn: Product Type
+
+	partition DimProductType = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(FactSupply, {"Product Type"}),
+				    Unique = Table.Distinct(Source),
+				    Sorted = Table.Sort(Unique, {{"Product Type", Order.Ascending}})
+				in
+				    Sorted
+

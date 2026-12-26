@@ -1,0 +1,36 @@
+{
+  "name": "Supply Chain Teal",
+  "dataColors": [
+    "#0F6E73",
+    "#C77B1E",
+    "#5B7DB1",
+    "#8A5A83",
+    "#6B8E4E",
+    "#9A6A4F",
+    "#3E8E9C",
+    "#7A7A7A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A30",
+  "tableAccent": "#0F6E73",
+  "good": "#2E8B57",
+  "neutral": "#B4BEC3",
+  "bad": "#D03B3B",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#1F2A30"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1F2A30"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 24,
+      "color": "#1F2A30"
+    }
+  }
+}

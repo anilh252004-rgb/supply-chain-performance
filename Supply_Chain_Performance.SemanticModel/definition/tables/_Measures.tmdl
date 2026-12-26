@@ -1,0 +1,120 @@
+table _Measures
+	lineageTag: a68d75d3-b542-4009-882d-97d25201baf3
+
+	/// Revenue as given in the source file
+	measure 'Total Revenue' = SUM ( FactSupply[Revenue] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: cf069481-486c-4598-930c-50584cf3ecdb
+
+	measure 'Units Sold' = SUM ( FactSupply[Units Sold Qty] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: f6a79ff2-a376-4ff4-9f52-735fef756098
+
+	measure 'SKU Count' = COUNTROWS ( FactSupply )
+		formatString: 0
+		displayFolder: Sales
+		lineageTag: beeed761-9520-476a-92a9-92114123dac1
+
+	/// Share of revenue across the suppliers in view
+	measure 'Revenue Share %' =
+			DIVIDE (
+			    [Total Revenue],
+			    CALCULATE ( [Total Revenue], ALLSELECTED ( DimSupplier ) )
+			)
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 440f95db-ee54-48a0-80d9-7e57b4632a6d
+
+	/// Days
+	measure 'Avg Supplier Lead Time' = AVERAGE ( FactSupply[Supplier Lead Time] )
+		formatString: 0.0
+		displayFolder: Supplier
+		lineageTag: f428c8f2-8cf5-4d4e-88a1-bf3e8dd9de73
+
+	/// Simple average across SKUs
+	measure 'Avg Defect Rate %' = DIVIDE ( AVERAGE ( FactSupply[Defect Rate] ), 100 )
+		formatString: 0.00%
+		displayFolder: Quality
+		lineageTag: 608a82da-91fa-4c87-b7d1-8856f75a2cab
+
+	measure 'Passed SKUs' = CALCULATE ( [SKU Count], FactSupply[Inspection Result] = "Pass" )
+		formatString: 0
+		displayFolder: Quality
+		lineageTag: bf3e6c48-cb10-4539-a81f-1ab7bd7fe8ea
+
+	measure 'Failed SKUs' = CALCULATE ( [SKU Count], FactSupply[Inspection Result] = "Fail" )
+		formatString: 0
+		displayFolder: Quality
+		lineageTag: 743db5df-4b7e-4e1a-8609-f104a8709da2
+
+	measure 'Pending SKUs' = CALCULATE ( [SKU Count], FactSupply[Inspection Result] = "Pending" )
+		formatString: 0
+		displayFolder: Quality
+		lineageTag: 10592368-b176-445a-9a0a-bd7b8d08a914
+
+	/// SKUs with a final result (Pass or Fail)
+	measure 'Inspected SKUs' = [Passed SKUs] + [Failed SKUs]
+		formatString: 0
+		displayFolder: Quality
+		lineageTag: c56af38b-d52c-42d6-ab3f-89efe386193c
+
+	/// Failed / inspected. Pending SKUs are excluded
+	measure 'Fail Rate %' = DIVIDE ( [Failed SKUs], [Inspected SKUs] )
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 613948d4-babd-480a-baf9-b940de52d3e2
+
+	/// Fewer than 20 units in stock
+	measure 'Low Stock SKUs' = CALCULATE ( [SKU Count], FactSupply[Stock Level] < 20 )
+		formatString: 0
+		displayFolder: Inventory
+		lineageTag: 23930bfb-8fa4-4e3b-8875-367889e3369b
+
+	measure 'Low Stock Revenue' = CALCULATE ( [Total Revenue], FactSupply[Stock Level] < 20 )
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 203026de-b6f0-463f-a89d-41525a182e60
+
+	measure 'Low Stock Revenue %' = DIVIDE ( [Low Stock Revenue], [Total Revenue] )
+		formatString: 0.0%
+		displayFolder: Inventory
+		lineageTag: f9672804-e373-45d0-8414-a21965e593ee
+
+	measure 'Total Transport Cost' = SUM ( FactSupply[Transport Cost Amount] )
+		formatString: #,0
+		displayFolder: Logistics
+		lineageTag: b8d9c21b-7c38-420b-b907-abb51fae8b91
+
+	measure 'Transport Cost % Revenue' = DIVIDE ( [Total Transport Cost], [Total Revenue] )
+		formatString: 0.0%
+		displayFolder: Logistics
+		lineageTag: d1171d49-4279-49bf-b50b-a00fea7a2583
+
+	measure 'Transport Cost per SKU' = DIVIDE ( [Total Transport Cost], [SKU Count] )
+		formatString: #,0
+		displayFolder: Logistics
+		lineageTag: 5d02929b-ea1e-4e82-9068-1d7f31d8bfac
+
+	/// Days
+	measure 'Avg Shipping Time' = AVERAGE ( FactSupply[Shipping Time] )
+		formatString: 0.0
+		displayFolder: Logistics
+		lineageTag: c80502bb-0673-4f91-8aaa-a259aaa00e1b
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 25b3f7fd-43c3-4e9b-b135-bc46e9d00be9
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

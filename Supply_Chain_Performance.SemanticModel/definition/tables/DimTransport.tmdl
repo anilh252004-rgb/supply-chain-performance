@@ -1,0 +1,20 @@
+table DimTransport
+	lineageTag: 922b06bb-36c1-4b73-94d0-406409158534
+
+	column 'Transport Mode'
+		dataType: string
+		isKey
+		lineageTag: 88a2a0b8-96cc-4b6d-90f8-d512eda3cdc2
+		summarizeBy: none
+		sourceColumn: Transport Mode
+
+	partition DimTransport = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(FactSupply, {"Transport Mode"}),
+				    Unique = Table.Distinct(Source),
+				    Sorted = Table.Sort(Unique, {{"Transport Mode", Order.Ascending}})
+				in
+				    Sorted
+

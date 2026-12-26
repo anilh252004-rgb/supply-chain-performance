@@ -1,0 +1,20 @@
+table DimSupplier
+	lineageTag: 06597c6a-7eaf-4575-bcfa-def89acd127e
+
+	column Supplier
+		dataType: string
+		isKey
+		lineageTag: 5c956a48-3976-42c4-9764-162b62ded497
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	partition DimSupplier = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(FactSupply, {"Supplier"}),
+				    Unique = Table.Distinct(Source),
+				    Sorted = Table.Sort(Unique, {{"Supplier", Order.Ascending}})
+				in
+				    Sorted
+
